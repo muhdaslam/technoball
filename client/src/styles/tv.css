@@ -1,0 +1,173 @@
+/* TV board — fixed 1920×1080 stage scaled to the screen */
+.tv-root{position:fixed;inset:0;overflow:hidden;background:#000}
+.stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center;overflow:hidden;background:radial-gradient(900px 640px at 100% 0%,var(--glowA),transparent 70%),radial-gradient(800px 600px at 0% 100%,var(--glowB),transparent 70%),var(--bg);color:var(--fg);padding:28px;display:flex;flex-direction:column;gap:18px}
+.stage .g{border-radius:24px;box-shadow:inset 0 1px 0 var(--gHi),0 24px 48px -18px var(--sh);backdrop-filter:blur(28px) saturate(170%)}
+.stage .k{font-size:12px}
+.pitch{position:absolute;inset:0;stroke:var(--pitch)}
+
+.tv-header{position:relative;height:84px;padding:0 14px 0 13px;display:flex;align-items:center;gap:18px;border-radius:22px !important}
+.tv-header .logo-tile{border-radius:16px !important}
+.tv-brand{display:flex;align-items:center;gap:12px}
+.tv-brand-sep{width:1px;height:46px;background:var(--line)}
+.tv-title{display:flex;flex-direction:column;gap:5px}
+.tv-title .wordmark{font-size:38px}
+.tv-title .ver{padding:0 9px;border-radius:7px}
+.tv-title .sub{font-size:14px}
+.tv-phase{display:flex;align-items:center;gap:10px;padding:9px 16px;border-radius:999px;background:var(--row);border:1px solid var(--line);font-size:15px}
+.tv-phase b{font-weight:600}
+.tv-clock{font-size:42px;font-weight:600;min-width:150px;text-align:right}
+.tv-clock span{font-size:20px;color:var(--mut)}
+.tv-sponsor{display:flex;align-items:center;gap:8px}
+.tv-sponsor .k{font-size:9px !important;line-height:1.25;text-align:center;height:64px}
+.tv-sponsor .tsp-lockup{height:64px;padding:6px 14px;border-radius:13px}
+
+.tv-main{position:relative;flex:1;min-height:0;display:grid;grid-template-columns:520px minmax(0,1fr);gap:18px;transition:grid-template-columns .9s cubic-bezier(.4,0,.2,1),gap .9s cubic-bezier(.4,0,.2,1)}
+.tv-left{display:flex;flex-direction:column;gap:14px;min-height:0;min-width:0;transition:opacity .5s ease,transform .7s cubic-bezier(.4,0,.2,1)}
+/* Tournament over: the left column fades and slides out while the board widens into its space. */
+.tv-main.all-done{grid-template-columns:0px minmax(0,1fr);gap:0}
+.tv-main.all-done .tv-left{opacity:0;transform:translateX(-40px);overflow:hidden;pointer-events:none}
+.tv-right{position:relative;min-height:0;min-width:0}
+.dots{position:absolute;left:50%;transform:translateX(-50%);bottom:-11px;display:flex;gap:6px}
+.dots i{width:22px;height:4px;border-radius:2px;background:var(--track)}
+.dots i.on{background:var(--red)}
+
+.live-card-lg{flex:1;min-height:0;padding:14px 20px;justify-content:space-between}
+.live-card-lg .live-clock{font-size:13px;gap:7px}
+.live-card-lg .live-card-board{grid-template-columns:minmax(0,1fr) 170px minmax(0,1fr)}
+.live-card-lg .tn{font-size:34px;line-height:1}
+.live-card-lg .big-score{font-size:70px}
+.live-card-lg .big-score .dash{margin:0 10px}
+.live-card-lg .live-card-meta{font-size:13px;gap:12px}
+.live-card-lg .bar{height:5px}
+.tv-done{font-size:34px;color:var(--mut);text-align:center}
+
+.tv-upnext{padding:16px 18px;display:flex;flex-direction:column;gap:9px}
+.tv-slot{display:flex;flex-direction:column;gap:5px}
+.tv-slot-time{font-size:19px;font-weight:600}
+.nx{display:grid;grid-template-columns:34px 56px minmax(0,1fr);align-items:center;height:32px;padding:0 10px;border-radius:10px;background:var(--row);font-size:15px}
+.nx .s{color:var(--mut);font-size:12px}
+.nx .t{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nx .t .mut{font-weight:400}
+
+.board{height:100%}
+.board-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:min-content;align-content:space-between;gap:16px}
+.board-stack{display:flex;flex-direction:column;gap:16px}
+.panel{padding:16px 18px 14px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.panel-grid{display:grid;gap:12px 16px}
+.panel .gt-name{font-size:13px;margin:0 0 3px 4px;gap:7px}
+.pt-lg{font-size:14px}
+.pt-lg th,.pt-lg td{padding:7px 2px}
+
+/* After the classic groups: Classic | Plate brackets take the top slot; the other tables keep their size. */
+.board-grid.with-brackets{grid-template-rows:minmax(0,1fr) auto auto;align-content:stretch}
+.brackets{min-height:0;display:grid;grid-template-columns:minmax(0,1.45fr) 1px minmax(0,1fr);gap:14px}
+.brackets section{min-width:0;min-height:0;display:flex;flex-direction:column;gap:6px}
+.brackets-sep{background:var(--line)}
+.brackets .mb{--mb-link:14px}
+.brackets .mc{padding:4px 6px}
+.brackets .mb-final{padding:0 2px}
+.brackets .mc .hd{font-size:9.5px;white-space:nowrap;gap:4px;overflow:hidden}
+.brackets .mc .ko-line{font-size:13.5px}
+.brackets .mb-final-label{font-size:20px}
+.brackets .mb-final-top{bottom:calc(50% + 34px)}
+.brackets .mb-champ{top:calc(50% + 34px)}
+.brackets .mb-champ b{font-size:19px}
+/* Masters / Ladies: one panel, one bracket filling the slot. */
+.brackets-semis{grid-template-columns:minmax(0,1fr);min-height:214px}
+.brackets-semis .mb{--mb-link:36px}
+
+/* Mirrored bracket: rounds meet at the final in the middle. Lines are drawn per gap between rounds. */
+.mb{--mb-link:30px;flex:1;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr);column-gap:0;row-gap:8px}
+.mb>.ct{margin:0;align-self:end;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mb-final-t{color:var(--red) !important}
+.mb-round{display:flex;flex-direction:column;justify-content:space-around;min-width:0}
+.mb-links svg{display:block;width:100%;height:100%;overflow:visible}
+.mb-links path{fill:none;stroke:var(--bd);stroke-width:2}
+.mb-links.flip svg{transform:scaleX(-1)}
+.mb-final{position:relative;display:flex;flex-direction:column;justify-content:center;min-width:0;padding:0 6px}
+.mb-final .mc{border-color:var(--red);box-shadow:0 0 0 1px var(--red),0 8px 24px -10px var(--red)}
+.mb-final-top{position:absolute;left:0;right:0;bottom:calc(50% + 40px);display:flex;flex-direction:column;align-items:center;gap:4px}
+.mb-final-label{font-size:26px;letter-spacing:.04em;color:var(--red);line-height:1}
+.mb-champ{position:absolute;left:0;right:0;top:calc(50% + 40px);display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center}
+.mb-champ b{font-size:24px;line-height:1}
+.mb-sm .mb-final-top{bottom:calc(50% + 34px)}
+.mb-sm .mb-final-label{font-size:18px}
+.mb-sm .mb-champ{top:calc(50% + 34px)}
+.bk{display:grid;gap:14px;flex:1;min-height:0}
+.col{display:flex;flex-direction:column;justify-content:space-around;gap:6px;min-width:0;min-height:0}
+.col-grid{display:grid;grid-template-columns:1fr 1fr;align-content:space-around}
+.col-grid .ct{grid-column:1 / -1}
+.ct{font:600 11px/1 Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);text-align:center;margin-bottom:2px}
+
+.tv-footer{position:relative;height:96px;padding:10px 12px 10px 22px;display:flex;align-items:center;gap:18px;border-radius:22px !important}
+.tv-footer .vertical{height:72px;text-align:center;line-height:1.25}
+.vertical{writing-mode:vertical-rl;transform:rotate(180deg);font-size:10px !important}
+.tv-sponsors{flex:1;height:76px;border-radius:14px;background:#fff;box-shadow:0 0 0 1px var(--line);display:flex;align-items:center;justify-content:space-around;gap:16px;padding:0 18px;overflow:hidden}
+.tv-sponsors .main{flex:none;gap:14px}
+/* Supporting sponsors: two centred rows filling the rest of the strip. */
+.tv-sponsors .support{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.tv-sponsors .support .sponsor-logos{justify-content:space-evenly;gap:12px}
+.tv-sponsors .divider{width:1px;height:48px;background:#dcdce2}
+.stage .conn{bottom:24px}
+
+/* Bracket entrance (classic, when it starts or drops a finished round): the final pops in, then each
+   round slides in from its side and the lines draw towards the centre. */
+.mb-animate .mb-final{animation:mb-pop .7s cubic-bezier(.2,.9,.25,1.15) both}
+.mb-animate .mb-round{animation:mb-in .65s cubic-bezier(.2,.8,.2,1) both}
+.mb-animate .mb-links{animation:mb-draw .5s ease-out both;transform-origin:left center}
+.mb-animate .mb-links.flip{transform-origin:right center}
+.mb-animate>.ct{animation:fade .6s ease both}
+.mb-animate .mb-round.right{--dx:26px}
+@keyframes mb-pop{from{opacity:0;transform:scale(.8)}}
+@keyframes mb-in{from{opacity:0;transform:translateX(var(--dx,-26px)) scale(.96);filter:blur(3px)}}
+@keyframes mb-draw{from{opacity:0;transform:scaleX(0)}}
+@media (prefers-reduced-motion:reduce){.mb-animate *{animation:none !important}}
+
+/* Final on its own: a larger box in the middle of the slot. */
+.mb-solo .mb-final{align-items:center}
+.mb-solo .mb-final .mc{width:min(360px,100%);padding:8px 14px}
+.mb-solo .mb-final .mc .hd{font-size:12px}
+.mb-solo .mb-final .mc .ko-line{font-size:22px;line-height:1.35}
+.mb-solo .mb-final .mc .ko-line .v{font-size:26px}
+.mb-solo .mb-final .mc .ko-line .n.pend{font-size:20px}
+.brackets .mb-solo .mb-final-label{font-size:30px}
+.brackets .mb-solo .mb-final-top{bottom:calc(50% + 58px)}
+.brackets .mb-solo .mb-champ{top:calc(50% + 58px)}
+.brackets .mb-solo .mb-champ b{font-size:30px}
+
+/* Champions celebration (classic slot after the final). */
+.cel{position:relative;flex:1;min-height:0;overflow:hidden;border-radius:14px;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(120% 90% at 50% 40%,rgba(233,181,48,.16),transparent 60%);animation:fade .6s ease both}
+.cel-glow{position:absolute;left:50%;top:42%;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;
+  background:conic-gradient(from 0deg,transparent 0 10%,rgba(245,197,66,.16) 12% 16%,transparent 18% 35%,rgba(227,38,47,.13) 37% 41%,transparent 43% 60%,rgba(245,197,66,.16) 62% 66%,transparent 68% 85%,rgba(227,38,47,.13) 87% 91%,transparent 93%);
+  animation:cel-spin 24s linear infinite;filter:blur(2px)}
+.cel-body{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.cel-text{display:flex;flex-direction:column;align-items:center;gap:6px}
+.cel-trophy{filter:drop-shadow(0 10px 24px rgba(233,181,48,.55));animation:cel-drop .9s cubic-bezier(.2,1.4,.4,1) both,cel-shine 3s ease-in-out 1.2s infinite}
+.cel-kicker{font:700 13px/1 Inter,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#E9B530;animation:fade .6s ease .4s both}
+.cel-name{font-size:72px;line-height:1;letter-spacing:.02em;color:var(--fg);display:flex}
+.cel-name span{display:inline-block;animation:cel-rise .6s cubic-bezier(.2,1.2,.4,1) both;text-shadow:0 6px 30px rgba(227,38,47,.45)}
+.cel-congrats{font:800 22px/1 'Barlow Condensed',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--red);animation:cel-pop .6s cubic-bezier(.2,1.4,.4,1) 1.3s both}
+.cel-score{font:500 15px/1.3 Inter,sans-serif;color:var(--mut);animation:fade .6s ease 1.6s both}
+.cel-score b{color:var(--fg)}
+.cel-confetti{position:absolute;inset:0;pointer-events:none}
+.cel-confetti i{position:absolute;top:-24px;display:block;opacity:.9;animation-name:cel-fall;animation-timing-function:linear;animation-iteration-count:infinite;animation-fill-mode:both}
+@keyframes cel-drop{from{opacity:0;transform:translateY(-60px) scale(.6) rotate(-12deg)}}
+@keyframes cel-shine{0%,100%{filter:drop-shadow(0 10px 24px rgba(233,181,48,.45))}50%{filter:drop-shadow(0 10px 34px rgba(255,214,90,.95))}}
+@keyframes cel-rise{from{opacity:0;transform:translateY(36px) scale(.7)}}
+@keyframes cel-pop{from{opacity:0;transform:scale(.6)}}
+@keyframes cel-spin{to{transform:rotate(1turn)}}
+@keyframes cel-fall{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(var(--drift),400px) rotate(var(--spin))}}
+/* Compact celebration for the Masters / Ladies panels: trophy beside the text. */
+.cel-sm .cel-body{flex-direction:row;gap:18px;text-align:left}
+.cel-sm .cel-trophy{width:72px;height:72px}
+.cel-sm .cel-text{display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+.cel-sm .cel-name{font-size:44px}
+.cel-sm .cel-congrats{font-size:17px}
+.cel-sm .cel-kicker{font-size:11px}
+.cel-sm .cel-score{font-size:13px}
+.cel-sm .cel-glow{width:340px;height:340px;margin:-170px 0 0 -170px}
+@media (prefers-reduced-motion:reduce){.cel *{animation:none !important}.cel-confetti{display:none}}
+
+/* Vertical separator inside a tables panel (Kids: final group | KA KB KC). */
+.panel-sep{background:var(--bd);align-self:stretch;width:1px}

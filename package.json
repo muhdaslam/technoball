@@ -1,0 +1,26 @@
+{
+  "name": "technoball-7",
+  "version": "2.0.0",
+  "private": true,
+  "type": "commonjs",
+  "description": "TRACE Technoball 7.0 live scores — React public board, TV board and match control on a Node + SQLite server",
+  "scripts": {
+    "dev": "node scripts/dev.js",
+    "dev:client": "vite --config client/vite.config.mjs",
+    "dev:server": "node --watch server/server.js",
+    "build": "vite build --config client/vite.config.mjs",
+    "start": "node server/server.js",
+    "preview": "npm run build && npm start"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.1",
+    "vite": "^8.4.2"
+  }
+}
