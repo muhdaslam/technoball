@@ -1,0 +1,53 @@
+/* /live — one live match at a time, full screen. Builds on tv.css (.stage, .tv-header, .tv-clock). */
+.lv-header .logo-tile{border-radius:16px !important}
+.lv-wordmark{font-size:44px}
+.lv-wordmark .ver{padding:0 10px;border-radius:8px}
+.lv-pills{display:flex;gap:10px}
+.lv-pill{display:flex;align-items:center;gap:8px;padding:9px 18px;border-radius:999px;background:var(--row);border:1px solid var(--line);font-size:17px;font-weight:600;color:var(--faint);transition:background .4s,color .4s,border-color .4s}
+.lv-pill.on{color:var(--fg)}
+.lv-pill.cur{background:var(--red);border-color:var(--red);color:#fff}
+.lv-pill.cur .dot{background:#fff}
+
+.lv-main{flex:1;min-height:0;display:flex}
+.lv-board{position:relative;flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:44px 64px 40px;overflow:hidden;animation:lv-in .6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes lv-in{from{opacity:0;transform:translateY(24px) scale(.985)}to{opacity:1;transform:none}}
+
+.lv-head{display:flex;justify-content:space-between;align-items:center}
+.lv-ground{display:flex;align-items:baseline;gap:18px}
+.lv-ground .d{font-size:64px;font-weight:700;line-height:1}
+.lv-gname{font-size:28px;color:var(--mut);font-weight:500}
+.lv-clock{display:flex;align-items:center;gap:12px;font-size:30px;font-weight:600}
+.lv-clock .dot{width:14px;height:14px}
+
+.lv-score{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;column-gap:48px;row-gap:20px}
+.lv-side{display:flex;flex-direction:column;gap:18px;min-width:0;align-self:start;min-height:150px}
+.lv-side.right{align-items:flex-end;text-align:right}
+.lv-team.right{text-align:right}
+.lv-team{font-size:92px;font-weight:700;line-height:1;overflow-wrap:anywhere}
+.lv-team .team{font-weight:inherit}
+.lv-side .pips{gap:8px;min-height:30px}
+.lv-side .pips i{width:20px;height:28px;border-radius:4px}
+.lv-big{font-size:280px;line-height:1;letter-spacing:-.02em}
+.lv-big .dash{font-size:.45em;vertical-align:.45em;margin:0 32px}
+.lv-goals{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:26px}
+.lv-goals li{display:flex;align-items:center;gap:12px}
+.lv-goals.right li{flex-direction:row-reverse}
+.lv-goals svg{width:24px;height:24px;flex:none}
+.lv-goals .d{font-weight:600}
+
+.lv-meta{display:flex;align-items:center;gap:20px;font-size:24px;color:var(--mut)}
+.lv-meta .bar{height:8px;border-radius:4px}
+
+/* Countdown to the next ground along the bottom edge. */
+.lv-next{position:absolute;left:0;bottom:0;height:5px;width:100%;background:var(--red);opacity:.55;transform-origin:left;animation:lv-count linear both}
+@keyframes lv-count{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+.lv-idle{justify-content:center;align-items:center;gap:56px;text-align:center}
+.lv-idle .k{font-size:24px}
+.lv-idle .lv-score{width:100%}
+.lv-idle .lv-team{text-align:right}
+.lv-idle .lv-team.right{text-align:left}
+.lv-idle .lv-big{font-size:120px}
+.lv-idle .mut{font-size:24px}
+.lv-idle-title{font-size:96px;font-weight:700}
+@media (prefers-reduced-motion:reduce){.lv-board,.lv-next{animation:none}}

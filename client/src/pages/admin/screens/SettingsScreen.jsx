@@ -84,7 +84,7 @@ export function SettingsScreen({ data }) {
         </Card>
         <Card className="stack">
           <span className="k fg">Screens</span>
-          <div className="bar-row"><Button href="/" target="_blank" rel="noopener" style={{ flex: 1 }}>Public board</Button><Button href="/tv" target="_blank" rel="noopener" style={{ flex: 1 }}>TV board</Button></div>
+          <div className="bar-row"><Button href="/" target="_blank" rel="noopener" style={{ flex: 1 }}>Public board</Button><Button href="/dashboard" target="_blank" rel="noopener" style={{ flex: 1 }}>TV board</Button><Button href="/live" target="_blank" rel="noopener" style={{ flex: 1 }}>Live scores</Button></div>
         </Card>
         <Button variant="danger" onClick={signOut}>Sign out</Button>
       </div>

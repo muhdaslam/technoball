@@ -216,8 +216,8 @@ function applyAction(id, body, user) {
 // HTTP
 
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.png': 'image/png', '.svg': 'image/svg+xml', '.json': 'application/json', '.ico': 'image/x-icon', '.webmanifest': 'application/manifest+json' };
-// The React app handles /, /tv and /admin itself; everything else is a built file.
-const APP_ROUTES = new Set(['/', '/tv', '/tv/', '/admin', '/admin/']);
+// The React app handles /, /dashboard (and the old /tv), /live and /admin itself; everything else is a built file.
+const APP_ROUTES = new Set(['/', '/dashboard', '/dashboard/', '/tv', '/tv/', '/live', '/live/', '/admin', '/admin/']);
 
 function send(res, code, body, type = 'application/json') {
   res.writeHead(code, { 'Content-Type': type, 'Cache-Control': 'no-store' });
@@ -341,7 +341,7 @@ const server = http.createServer(async (req, res) => {
 
 server.listen(PORT, () => {
   console.log('Technoball 7.0 running on http://localhost:' + PORT);
-  console.log('  Public board  /      TV board  /tv      Match control  /admin');
+  console.log('  Public board  /      TV board  /dashboard      Live scores  /live      Match control  /admin');
   console.log('  Database      ' + DB_FILE);
   if (state.auth.isDefault) console.log('  Admin password is the default "' + DEFAULT_PASSWORD + '" — set ADMIN_PASSWORD or change it in /admin before match day.');
 });

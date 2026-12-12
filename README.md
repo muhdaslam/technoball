@@ -5,7 +5,8 @@ One-day tournament app for **TRACE Technoball 7.0** · Salah Al Deen Grounds, Al
 | Screen | URL | Who |
 |---|---|---|
 | Public board (phones) | `/` | Everyone: Live · Fixtures · Tables · Knockouts · Sponsors |
-| TV board (1920×1080, scales to any screen) | `/tv` | Big screen at the venue. `?theme=light` for daylight, `?rotate=20` seconds per page |
+| TV board (1920×1080, scales to any screen) | `/dashboard` | Big screen at the venue. `?theme=light` for daylight, `?rotate=20` seconds per page |
+| Live scores (1920×1080) | `/live` | One live match full screen, switching grounds every 20 s. `?every=30` to change, `?theme=light` |
 | Match control | `/admin` | Ground admins: run the clock, goals, cards, results |
 
 Every change made in match control reaches all open screens within about a second (Server-Sent Events). Tables, tie-breakers, qualification and the knockout brackets fill in automatically.
@@ -37,7 +38,7 @@ client/                    React 19 + Vite
   index.html
   public/assets/           logos and sponsor artwork
   src/
-    main.jsx               picks the app for /, /tv or /admin (each lazy-loaded)
+    main.jsx               picks the app for /, /dashboard, /live or /admin (each lazy-loaded)
     lib/                   pure helpers: format, clock, selectors, constants, api
     store/                 shared state via useSyncExternalStore: live (SSE), clock (1 s tick), theme
     hooks/                 useHashRoute, useStageScale, useInterval
@@ -122,4 +123,4 @@ Alternatives:
 - **Render**: a paid instance plus a persistent disk at `/data`. The free tier sleeps when idle and has no disk, so data would be lost.
 - **Backup plan: a laptop at the venue** running `npm start` behind `cloudflared tunnel --url http://localhost:3000`. Free, but it relies on venue internet and the laptop staying awake.
 
-Do a full dry run on the hosted URL the day before: sign in from 3 phones, run a match, and watch `/` and `/tv` update. Then reset the test data by deleting `technoball.db` (or the volume) before the morning.
+Do a full dry run on the hosted URL the day before: sign in from 3 phones, run a match, and watch `/` and `/dashboard` update. Then reset the test data by deleting `technoball.db` (or the volume) before the morning.
